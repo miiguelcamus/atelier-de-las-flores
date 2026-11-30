@@ -156,6 +156,41 @@ function dibuja(o){
   return '<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+defs.replace(/id="/g,'id="'+'u'+(++uid)+'-').replace(/url\(#/g,'url(#u'+uid+'-')+'</defs>'+s.replace(/url\(#/g,'url(#u'+uid+'-')+'</svg>';
 }
 function pinta(el,o){el.innerHTML=dibuja(o);}
+/* ---------- fondo con capas: ramas y flores en acuarela a distintas profundidades */
+function envuelve(s,vb){var defs=BASE;for(var key in DEF)defs+=DEF[key];var u=++uid;
+  return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>'+defs.replace(/id="/g,'id="u'+u+'-').replace(/url\(#/g,'url(#u'+u+'-')+'</defs>'+s.replace(/url\(#/g,'url(#u'+u+'-')+'</svg>';}
+function tallo(R,P,tipo){
+  DEF={};var s="",k,len=300+R()*120,cur=(R()-.5)*90;
+  s+='<path d="M0 0 Q'+f2(cur)+' '+f2(-len*.5)+' '+f2(cur*.4)+' '+f2(-len)+'" fill="none" stroke="#6E8268" stroke-width="2.2" stroke-linecap="round"/>';
+  for(k=1;k<6;k++){var t=k/6,x=cur*2*t*(1-t)*.9,y=-len*t,lado=k%2?1:-1;
+    s+='<g transform="translate('+f2(x)+' '+f2(y)+') rotate('+f2(lado*(55-t*20))+')">'+(tipo==="euca"?eucaF(70,R):hojaF(58*(1.1-t*.5),HOJAS[k%4]))+'</g>';}
+  var top='<g transform="translate('+f2(cur*.4)+' '+f2(-len)+') rotate('+f2(R()*360)+')">';
+  if(tipo==="euca") s+='<g transform="translate('+f2(cur*.4)+' '+f2(-len)+')">'+eucaF(90,R)+'</g>';
+  else if(tipo==="lav"){s+='<g transform="translate('+f2(cur*.4)+' '+f2(-len+40)+')">'+lavandaF(120,R)+'</g>';}
+  else {var c=P[Math.floor(R()*P.length)];s+=top+(tipo==="peonia"?peoniaF(58,c,R):tipo==="anemona"?anemonaF(46,c,R):rosaF(50,c,R))+'</g>';
+    s+='<g transform="translate('+f2(cur*.3+18)+' '+f2(-len*.82)+') rotate('+f2(R()*360)+')">'+rosaF(24,mix(c,"#ffffff",.3),R)+'</g>';}
+  return envuelve(s,(-140)+' '+(-len-90)+' 280 '+(len+100));
+}
+(function capas(){
+  var body=document.body,cont=document.createElement("div");cont.className="capas";cont.setAttribute("aria-hidden","true");
+  var R=rnd(2026),tipos=["rosa","euca","peonia","lav","anemona","euca","rosa"],pals=[PAL.rosa,PAL.blanco,PAL.malva,PAL.rosa,PAL.calido];
+  var H=Math.max(document.documentElement.scrollHeight,innerHeight),movil=innerWidth<700,paso=movil?900:620,i=0,y;
+  for(y=120;y<H-200;y+=paso*(.8+R()*.4)){
+    var lado=i%2?"d":"i",lejos=R()<.45,el=document.createElement("div");
+    el.className="ct ct-"+lado+(lejos?" lejos":" cerca");
+    el.style.top=Math.round(y)+"px";
+    var w=lejos?(movil?170:400):(movil?120:270);el.style.width=w+"px";
+    el.style.setProperty("--g",(lado==="i"?-1:1)*(8+R()*18)+"deg");
+    el.dataset.p=lejos?".06":".16";
+    el.innerHTML=tallo(R,pals[i%pals.length],tipos[i%tipos.length]);
+    cont.appendChild(el);i++;}
+  body.insertBefore(cont,body.firstChild.nextSibling);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var els=[].slice.call(cont.children),tk=false;
+  var mueve=function(){var sy=scrollY;els.forEach(function(e){e.style.transform="translate3d(0,"+f2(-sy*e.dataset.p)+"px,0) rotate(var(--g))";});tk=false;};
+  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(mueve);}},{passive:true});mueve();
+})();
+
 $$("[data-ramo]").forEach(function(el){if(!el.hasAttribute("data-live")) pinta(el,{f:el.dataset.f,t:el.dataset.t,s:el.dataset.s,seed:+el.dataset.seed});});
 
 /* ---------- hero: mini creador */
@@ -233,6 +268,7 @@ if(enc){
     var nom=enc.querySelector("[name=nombre]").value.trim();
     if(!dIn.value||!fr.value){err.textContent="Elige el día y la hora a la que pasarás a recogerlo.";dIn.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(!nom){err.textContent="Escribe tu nombre para que sepan de quién es el encargo.";enc.querySelector("[name=nombre]").focus();return;}
+    var telv=enc.querySelector("[name=tel]").value.replace(/\D/g,"");if(telv.length<9){err.textContent="Escribe tu teléfono para que puedan confirmarte el encargo.";enc.querySelector("[name=tel]").focus();return;}
     var c="AT-"+String(Date.now()).slice(-5),tj=enc.querySelector("[name=tarjeta]").value.trim(),tel=enc.querySelector("[name=tel]").value.trim(),nota=enc.querySelector("[name=nota]").value.trim();
     var frv=fr.options[fr.selectedIndex].text;
     var msg="Hola, quiero hacer un encargo desde la web ("+c+"):\n"+
