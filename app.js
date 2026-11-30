@@ -86,7 +86,7 @@ function dibuja(o){
   if(o.f==="caja"){
     s+='<ellipse cx="200" cy="452" rx="128" ry="14" fill="#1E3A2B" opacity=".12"/>';
     s+=verdes(200,292,9,120*sc,170,R);
-    s+=flores(200,250,118*sc,58*sc,[14,20,28][sz-1],30*sc,P,R,true);
+    s+=flores(200,248,122*sc,62*sc,[16,22,30][sz-1],35*sc,P,R,true);
     s+='<path d="M86 296 L94 408 Q200 438 306 408 L314 296 Q200 322 86 296Z" fill="#1E3A2B"/><path d="M86 296 Q200 322 314 296" fill="none" stroke="#2F5541" stroke-width="5"/>';
     s+='<path d="M94 408 Q200 438 306 408" fill="none" stroke="#14281D" stroke-width="2"/>';
     s+='<text x="200" y="366" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="30" fill="#F1F3EE">el atelier</text><text x="200" y="386" text-anchor="middle" font-family="Familjen Grotesk,Arial,sans-serif" font-size="9" letter-spacing="3" fill="#C9A77C">DE LAS FLORES</text>';
