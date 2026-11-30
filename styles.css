@@ -289,3 +289,44 @@ legend{font-weight:600;font-size:14.5px;color:var(--gris);margin-bottom:10px;pad
  .pr-f{padding:20px}
  .ch span,.sw span{font-size:14.5px}
 }
+
+/* ---------- fondo con capas */
+.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--agua)}
+.fondo i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:deriva 28s ease-in-out infinite alternate}
+.fondo .b1{width:46vw;height:46vw;left:58%;top:-12%;background:radial-gradient(circle,#F2CFCB,transparent 68%)}
+.fondo .b2{width:40vw;height:40vw;left:-12%;top:38%;background:radial-gradient(circle,#CFDCC8,transparent 68%);animation-duration:34s}
+.fondo .b3{width:34vw;height:34vw;left:40%;top:70%;background:radial-gradient(circle,#EEDDC2,transparent 68%);animation-duration:40s}
+@keyframes deriva{to{transform:translate3d(-4vw,3vh,0) scale(1.08)}}
+.tallos{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#1E3A2B;stroke-opacity:.1;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.grano{position:absolute;inset:-50%;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .12 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.fondo i{animation:none}}
+body{background:transparent}
+.taller,.opis{background:rgba(251,252,249,.55);backdrop-filter:blur(2px);position:relative}
+.taller::before,.opis::before{content:"";position:absolute;inset:0;border-block:1px solid rgba(30,58,43,.07);pointer-events:none}
+.tc{background:rgba(241,243,238,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 1px 0 rgba(30,58,43,.04)}
+.tc-a{background:linear-gradient(180deg,#fff,#F4F5F0)}
+.op{background:rgba(241,243,238,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.paso{background:rgba(251,252,249,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.en-c,.pr-f{background:rgba(251,252,249,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pk{background:rgba(251,252,249,.75)}
+.bh{background:transparent}
+/* el arco del hero con profundidad: un segundo arco desplazado y una ramita delante */
+.h-art .arco{z-index:1}
+.h-art::before{content:"";position:absolute;top:-22px;right:-22px;width:calc(100% - 70px);aspect-ratio:5/6;border-radius:999px 999px 28px 28px;background:linear-gradient(160deg,var(--kraft2),#F3E8D7);opacity:.75;z-index:0}
+.h-art::after{content:"";position:absolute;top:18px;right:18px;width:calc(100% - 70px);aspect-ratio:5/6;border-radius:999px 999px 28px 28px;box-shadow:inset 0 0 0 1px rgba(30,58,43,.16);z-index:2;pointer-events:none}
+.h-foto{z-index:3}
+.arco{background:radial-gradient(120% 80% at 50% 0%,#fff,#EEF1EA 70%,#E3E9DF)}
+
+/* elegir flores */
+.modo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.md{position:relative;cursor:pointer}
+.md input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.md span{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border-radius:18px;background:var(--agua);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .2s,background .2s}
+.md b{font-weight:600;font-size:16px}
+.md small{color:var(--gris);font-size:14px;line-height:1.4}
+.md:hover span{box-shadow:inset 0 0 0 1.5px var(--linea)}
+.md input:checked+span{background:#fff;box-shadow:inset 0 0 0 2px var(--cortina)}
+.md input:focus-visible+span{outline:2.5px solid var(--cortina);outline-offset:3px}
+.elijo{margin-top:16px}
+.elijo .fl{margin-top:14px}
+@media (max-width:560px){.modo{grid-template-columns:minmax(0,1fr)}.h-art::before{top:-14px;right:-10px}.h-art::after{display:none}}
